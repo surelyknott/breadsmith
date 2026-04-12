@@ -262,15 +262,70 @@ export const siteData = {
     'The layout works even before the final assets arrive, so the page still feels finished.',
   ],
   instagram: {
-    intro:
-      'Instagram can appear near the bottom of the homepage or on contact. For now this is a visual placeholder grid styled to suggest a live feed.',
-    tiles: [
-      'Bakes on trays',
-      'Founder portrait',
-      'Market table',
-      'Process video still',
-      'Crumb shot',
-      'Weekend special',
+    username: 'the_bread_smith',
+    biography:
+      'Sam Smith\nArtisan Sourdough\nPlease message me to order!\nFree delivery in Tunbridge Wells area every Wednesday, Friday and Saturday\n5-star hygiene rating',
+    profilePictureUrl:
+      'https://cdn2.behold.pictures/FdyqG67PpdZ4RF1btZI9YPCyBzu1/17841443932725989/profile.webp',
+    website:
+      'https://tasteofkentawards.co.uk/awards/kent-bakery-or-confectionery-product-of-the-year',
+    followersCount: 1779,
+    followsCount: 1388,
+    posts: [
+      {
+        id: '17850925482653505',
+        timestamp: '2026-02-02T12:56:23+0000',
+        permalink: 'https://www.instagram.com/p/DUQZDOUDNEg/',
+        imageUrl:
+          'https://behold.pictures/FdyqG67PpdZ4RF1btZI9YPCyBzu1/TDpauHq9nFubhgj0Bo6P/17850925482653505/large.jpg',
+        caption:
+          'Current delivery menu! All sourdough and made with Shipton Mill organic flour. Please message me to order.',
+      },
+      {
+        id: '18084031636677494',
+        timestamp: '2025-05-24T11:49:23+0000',
+        permalink: 'https://www.instagram.com/p/DKCQSBBMFd6/',
+        imageUrl:
+          'https://behold.pictures/FdyqG67PpdZ4RF1btZI9YPCyBzu1/TDpauHq9nFubhgj0Bo6P/18084031636677494/large.jpg',
+        caption:
+          'Featured in May edition of TW Business Magazine, talking about the bakery and the small business behind it.',
+      },
+      {
+        id: '18022509188121954',
+        timestamp: '2024-04-15T16:48:14+0000',
+        permalink: 'https://www.instagram.com/p/C5yhVVSMNwq/',
+        imageUrl:
+          'https://behold.pictures/FdyqG67PpdZ4RF1btZI9YPCyBzu1/TDpauHq9nFubhgj0Bo6P/18022509188121954/large.jpg',
+        caption:
+          'Menu for the next couple of weeks, including the return of the date and walnut loaf.',
+      },
+      {
+        id: '18385956394071682',
+        timestamp: '2023-12-13T17:26:04+0000',
+        permalink: 'https://www.instagram.com/p/C0zTF9FsUo-/',
+        imageUrl:
+          'https://behold.pictures/FdyqG67PpdZ4RF1btZI9YPCyBzu1/TDpauHq9nFubhgj0Bo6P/18385956394071682/large.jpg',
+        caption:
+          'Spiced fruit loaf back on the menu for Christmas, available for delivery and in local stockists.',
+      },
+      {
+        id: '18215096968265405',
+        timestamp: '2023-11-30T11:58:32+0000',
+        permalink: 'https://www.instagram.com/p/C0RPRn0sldu/',
+        imageUrl:
+          'https://behold.pictures/FdyqG67PpdZ4RF1btZI9YPCyBzu1/TDpauHq9nFubhgj0Bo6P/18215096968265405/large.jpg',
+        caption:
+          'Olive sourdough loaf back on the menu, made with Shipton Mill organic flour and Greek olives.',
+      },
+      {
+        id: '18209245363251013',
+        timestamp: '2023-10-09T12:19:39+0000',
+        permalink: 'https://www.instagram.com/p/CyLYWyVsNCw/',
+        imageUrl:
+          'https://behold.pictures/FdyqG67PpdZ4RF1btZI9YPCyBzu1/TDpauHq9nFubhgj0Bo6P/18209245363251013/large.jpg',
+        caption:
+          'Spiced date and walnut loaf available from this week, made with organic flour from Shipton Mill.',
+      },
     ],
   },
   contact: {

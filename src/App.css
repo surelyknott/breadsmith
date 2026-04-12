@@ -696,25 +696,118 @@ p {
 }
 
 .instagram-panel {
-  padding: 26px;
+  padding: 10px 0 0;
+}
+
+.instagram-widget {
+  display: grid;
+  gap: 20px;
+}
+
+.instagram-profile {
+  display: grid;
+  grid-template-columns: clamp(56px, 8vw, 76px) minmax(0, 1fr) auto;
+  gap: 12px 18px;
+  align-items: start;
+}
+
+.instagram-avatar {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.instagram-profile-copy {
+  display: grid;
+  gap: 7px;
+}
+
+.instagram-handle {
+  font-size: clamp(0.84rem, 1.5vw, 1.02rem);
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9ab3a3;
+}
+
+.instagram-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  color: var(--text-strong);
+  font-size: clamp(0.92rem, 1.7vw, 1.1rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.instagram-bio {
+  max-width: 32rem;
+  font-size: clamp(0.92rem, 1.6vw, 1.02rem);
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.instagram-profile-link {
+  min-height: 44px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: start;
+  white-space: nowrap;
+  background: #4a644f;
+  color: #f7fbf8;
+  font-size: clamp(0.9rem, 1.5vw, 1rem);
+  border-radius: 5px;
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.instagram-profile-link:hover,
+.instagram-profile-link:focus-visible {
+  background: #3f5948;
+  transform: translateY(-1px);
 }
 
 .instagram-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 14px 16px;
 }
 
-.instagram-tile {
-  min-height: 160px;
-  padding: 18px;
-  display: flex;
-  align-items: end;
-  background:
-    linear-gradient(180deg, rgba(18, 49, 36, 0), rgba(18, 49, 36, 0.46)),
-    linear-gradient(135deg, #9ab7a4, #d6e5da);
-  color: #f7fbf8;
-  font-weight: 700;
+.instagram-post {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.instagram-thumb-link {
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--panel-soft);
+}
+
+.instagram-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 180ms ease;
+}
+
+.instagram-thumb-link:hover .instagram-thumb,
+.instagram-thumb-link:focus-visible .instagram-thumb {
+  transform: scale(1.03);
+}
+
+.instagram-date {
+  font-size: clamp(0.78rem, 1.3vw, 0.95rem);
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9ab3a3;
 }
 
 .page-hero {
@@ -847,8 +940,7 @@ p {
   .faq-grid,
   .awards-grid,
   .split-layout,
-  .story-layout,
-  .instagram-grid {
+  .story-layout {
     grid-template-columns: 1fr;
   }
 
@@ -1026,6 +1118,39 @@ p {
   .bakes-intro-button {
     min-width: 100%;
     min-height: 64px;
+  }
+
+  .instagram-panel {
+    padding-top: 4px;
+  }
+
+  .instagram-profile {
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    gap: 10px 12px;
+  }
+
+  .instagram-stats {
+    gap: 10px;
+    font-size: 0.88rem;
+  }
+
+  .instagram-bio {
+    font-size: 0.88rem;
+  }
+
+  .instagram-profile-link {
+    min-height: 38px;
+    padding: 0 12px;
+    font-size: 0.84rem;
+  }
+
+  .instagram-grid {
+    gap: 10px 12px;
+  }
+
+  .instagram-date {
+    font-size: 0.72rem;
+    letter-spacing: 0.11em;
   }
 
   .bakes-intro-image {

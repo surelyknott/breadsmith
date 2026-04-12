@@ -8,6 +8,24 @@ import breadsmithLogo from '../images/breadsmith-logo.png'
 import './App.css'
 import { siteData } from './siteData'
 
+const instagramDateFormatter = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+})
+
+function formatInstagramDate(timestamp) {
+  return instagramDateFormatter.format(new Date(timestamp))
+}
+
+function formatInstagramCaption(caption) {
+  const singleLineCaption = caption.replace(/\s+/g, ' ').trim()
+
+  return singleLineCaption.length > 120
+    ? `${singleLineCaption.slice(0, 117)}...`
+    : singleLineCaption
+}
+
 const pageTitles = {
   '/': 'Home',
   '/story': 'Story',
@@ -203,23 +221,7 @@ function HomePage() {
         </div>
       </section> */}
 
-      <section className="content-section">
-        <SectionHeading
-          eyebrow="Direction"
-          title="A stronger first impression, then clear paths into the useful pages"
-          intro="The homepage is now designed to mirror the references: more impact up front, less generic boxy layout, and a calmer palette keyed to the logo green."
-        />
-        <div className="grid grid-three">
-          {siteData.homeHighlights.map((item) => (
-            <article key={item.title} className="panel">
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="featured-products" className="content-section accent-section">
+      {/* <section id="featured-products" className="content-section accent-section">
         <SectionHeading
           eyebrow="Featured Products"
           title="Cut-out product styling, ready for real transparent PNGs later"
@@ -230,7 +232,7 @@ function HomePage() {
             <ProductCard key={product.name} product={product} />
           ))}
         </div>
-      </section>
+      </section> */}
 
       <section className="content-section">
         <div className="split-layout">
@@ -475,19 +477,54 @@ function WhereToFindPage() {
 }
 
 function InstagramPreview() {
+  const instagramProfileUrl = `https://www.instagram.com/${siteData.instagram.username}/`
+
   return (
     <section className="instagram-panel">
-      <SectionHeading
-        eyebrow="Instagram"
-        title="A feed-style section can live here without taking over the site"
-        intro={siteData.instagram.intro}
-      />
-      <div className="instagram-grid">
-        {siteData.instagram.tiles.map((tile) => (
-          <article key={tile} className="instagram-tile">
-            <span>{tile}</span>
-          </article>
-        ))}
+      <div className="instagram-widget">
+        <div className="instagram-profile">
+          <img
+            src={siteData.instagram.profilePictureUrl}
+            alt={`Instagram profile for @${siteData.instagram.username}`}
+            className="instagram-avatar"
+          />
+          <div className="instagram-profile-copy">
+            <p className="instagram-handle">@{siteData.instagram.username}</p>
+            <div className="instagram-stats">
+              <span>{siteData.instagram.followersCount.toLocaleString()} followers</span>
+              <span>{siteData.instagram.followsCount.toLocaleString()} following</span>
+            </div>
+            <p className="instagram-bio">{siteData.instagram.biography}</p>
+          </div>
+          <a
+            className="instagram-profile-link"
+            href={instagramProfileUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Follow on Instagram
+          </a>
+        </div>
+
+        <div className="instagram-grid">
+          {siteData.instagram.posts.slice(0, 6).map((post) => (
+            <article key={post.id} className="instagram-post">
+              <a
+                className="instagram-thumb-link"
+                href={post.permalink}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <img
+                  src={post.imageUrl}
+                  alt={formatInstagramCaption(post.caption)}
+                  className="instagram-thumb"
+                />
+              </a>
+              <p className="instagram-date">{formatInstagramDate(post.timestamp)}</p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   )
