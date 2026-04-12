@@ -13,18 +13,35 @@ const pageTitles = {
   '/story': 'Story',
   '/menu': 'Menu',
   '/orders': 'Orders',
+  '/where-to-find': 'Where to Find',
   '/contact': 'Contact',
 }
 
 const navigationItems = [
   { to: '/story', label: 'Story' },
   { to: '/menu', label: 'Menu' },
-  { to: '/orders', label: 'Orders' },
+  { to: '/orders', label: 'Order' },
+  { to: '/where-to-find', label: 'Where to Find' },
   { to: '/contact', label: 'Contact' },
 ]
 
 function App() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [isHeaderCompact, setIsHeaderCompact] = useState(false)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsHeaderCompact(window.scrollY > 0)
+    }
+
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+    }
+  }, [])
+
   const handleMobileMenuToggle = useCallback(() => {
     setIsMobileMenuOpen((open) => !open)
   }, [])
@@ -36,6 +53,7 @@ function App() {
     <div className="site-shell">
       <PageMeta />
       <SiteHeader
+        isHeaderCompact={isHeaderCompact}
         isMobileMenuOpen={isMobileMenuOpen}
         onMobileMenuToggle={handleMobileMenuToggle}
         onMobileMenuClose={handleMobileMenuClose}
@@ -46,6 +64,7 @@ function App() {
           <Route path="/story" element={<StoryPage />} />
           <Route path="/menu" element={<MenuPage />} />
           <Route path="/orders" element={<OrdersPage />} />
+          <Route path="/where-to-find" element={<WhereToFindPage />} />
           <Route path="/contact" element={<ContactPage />} />
         </Routes>
       </main>
@@ -68,6 +87,7 @@ function PageMeta() {
 }
 
 function SiteHeader({
+  isHeaderCompact,
   isMobileMenuOpen,
   onMobileMenuToggle,
   onMobileMenuClose,
@@ -112,7 +132,11 @@ function SiteHeader({
           ))}
         </nav>
         <NavLink to="/" className="logo-link" aria-label="The Breadsmith home">
-          <img src={breadsmithLogo} alt="The Breadsmith logo" className="brand-logo" />
+          <img
+            src={breadsmithLogo}
+            alt="The Breadsmith logo"
+            className={isHeaderCompact ? 'brand-logo brand-logo-compact' : 'brand-logo'}
+          />
         </NavLink>
         <div className="header-spacer" aria-hidden="true" />
       </div>
@@ -133,10 +157,7 @@ function HomePage() {
           <div className="media-overlay">
             <h1>{siteData.hero.title}</h1>
             <div className="hero-actions">
-              <NavLink to="/menu" className="button button-primary button-hero">
-                {siteData.hero.primaryCta}
-              </NavLink>
-              <NavLink to="/orders" className="button button-secondary">
+              <NavLink to="/orders" className="button button-secondary hero-order-button">
                 {siteData.hero.secondaryCta}
               </NavLink>
             </div>
@@ -151,12 +172,16 @@ function HomePage() {
             <span>{siteData.bakesIntro.titleLineTwo}</span>
           </h2>
           <p className="bakes-intro-copy">{siteData.bakesIntro.description}</p>
-          <p className="bakes-intro-label">{siteData.bakesIntro.hoursLabel}</p>
-          <p className="bakes-intro-hours">{siteData.bakesIntro.hours}</p>
-          <p className="bakes-intro-hours">{siteData.bakesIntro.closedNote}</p>
-          <a className="bakes-intro-button" href="#featured-products">
+          <div className="bakes-intro-hours-group">
+            <p className="bakes-intro-label">{siteData.bakesIntro.hoursLabel}</p>
+            <p className="bakes-intro-hours">{siteData.bakesIntro.hours}</p>
+            {siteData.bakesIntro.closedNote ? (
+              <p className="bakes-intro-hours">{siteData.bakesIntro.closedNote}</p>
+            ) : null}
+          </div>
+          <NavLink className="bakes-intro-button" to="/where-to-find">
             {siteData.bakesIntro.cta}
-          </a>
+          </NavLink>
         </div>
         <div className="bakes-intro-image-breakout">
           <img
@@ -412,6 +437,38 @@ function ContactPage() {
 
       <section className="content-section">
         <InstagramPreview />
+      </section>
+    </>
+  )
+}
+
+function WhereToFindPage() {
+  return (
+    <>
+      <section className="page-hero">
+        <p className="eyebrow">Where to Find</p>
+        <h1>{siteData.whereToFind.title}</h1>
+        <p className="page-intro">{siteData.whereToFind.intro}</p>
+      </section>
+
+      <section className="content-section">
+        <div className="grid grid-three">
+          {siteData.whereToFind.places.map((place) => (
+            <article key={place.title} className="panel">
+              <p className="panel-number">{place.label}</p>
+              <h2>{place.title}</h2>
+              <p>{place.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="content-section accent-section">
+        <SectionHeading
+          eyebrow="Placeholder"
+          title="Real location details can drop straight in here"
+          intro={siteData.whereToFind.note}
+        />
       </section>
     </>
   )

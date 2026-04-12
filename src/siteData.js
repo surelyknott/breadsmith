@@ -4,9 +4,8 @@ export const siteData = {
   announcement:
     'Weekly drops land on Instagram first. Pre-orders open midweek for weekend collections.',
   hero: {
-    title: 'Made in Kent.',
-    primaryCta: 'See the Menu',
-    secondaryCta: 'How Orders Work',
+    title: 'Artisan Sourdough',
+    secondaryCta: 'Order Here',
     // stats: [
     //   { label: 'Hero media', value: 'Photo or video ready' },
     //   { label: 'Menu style', value: 'Cut-out product cards' },
@@ -14,14 +13,14 @@ export const siteData = {
     // ]
   },
   bakesIntro: {
-    titleLineOne: 'Baked on-site',
+    titleLineOne: 'Microbakery',
     titleLineTwo: 'in Tunbridge Wells',
     description:
-      'Our everyday loaves, speciality bakes and pastries are made from scratch in our Tunbridge Wells bakery.',
-    hoursLabel: 'Opening hours',
-    hours: 'Thursday - Monday, 08.30-14.00',
-    closedNote: '(Closed Tuesday & Wednesday)',
-    cta: 'Discover our Bakes',
+      'Artisan sourdough bread and pastries, baked and delivered straight to your door across Tunbridge Wells.\nAlso supplied to local shops and restaurants.',
+    hoursLabel: 'Baking hours',
+    hours: 'Wednesday - Saturday',
+    closedNote: '',
+    cta: 'Where to Find',
   },
   homeHighlights: [
     {
@@ -191,6 +190,30 @@ export const siteData = {
       'Celebration or custom bakes should ask for at least 48 hours notice.',
       'Collection area, exact slot, and availability can be updated once confirmed by the client.',
     ],
+  },
+  whereToFind: {
+    title: 'A simple holding page for collection points, markets, and stockists.',
+    intro:
+      'This page is a basic placeholder for now. It gives the site a dedicated place for collection details and future in-person locations without forcing that information into contact or orders.',
+    places: [
+      {
+        label: 'Bakery',
+        title: 'Main collection point',
+        description: 'Add the primary bakery address, pickup window, and any parking or arrival notes here.',
+      },
+      {
+        label: 'Markets',
+        title: 'Pop-ups and weekly spots',
+        description: 'List regular market appearances or seasonal trading locations once those details are confirmed.',
+      },
+      {
+        label: 'Stockists',
+        title: 'Partner locations',
+        description: 'Use this area for cafes, shops, or other local partners that carry Breadsmith bakes.',
+      },
+    ],
+    note:
+      'Once the real addresses and timings are ready, this page can expand into a fuller location guide or map section.',
   },
   faqs: [
     {
