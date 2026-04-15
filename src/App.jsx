@@ -543,9 +543,18 @@ function SectionHeading({ eyebrow, title, intro }) {
 function SiteFooter() {
   return (
     <footer className="site-footer">
-      <div>
+      <div className="footer-brand">
         <img src={breadsmithLogo} alt="" className="footer-logo" />
         <p>{siteData.tagline}</p>
+      </div>
+      <div className="footer-quick-links">
+        <p className="panel-number">Quick Links</p>
+        <div className="footer-link-list">
+          <NavLink to="/menu">Menu</NavLink>
+          <NavLink to="/orders">Order</NavLink>
+          <NavLink to="/where-to-find">Where to Find</NavLink>
+          <NavLink to="/contact">Contact</NavLink>
+        </div>
       </div>
       <div className="footer-links">
         <a href={`mailto:${siteData.contact.email}`}>{siteData.contact.email}</a>
