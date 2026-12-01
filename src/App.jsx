@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import BreadsmithLogo from './components/BreadsmithLogo'
 import ProductCard from './components/ProductCard'
 import bakesIntroImage from '../images/bakes/bake-01.webp'
 import breadsmithHeroImage from '../images/breadsmith-hero-02.webp'
@@ -150,9 +151,7 @@ function SiteHeader({
           ))}
         </nav>
         <NavLink to="/" className="logo-link" aria-label="The Breadsmith home">
-          <img
-            src={breadsmithLogo}
-            alt="The Breadsmith logo"
+          <BreadsmithLogo
             className={isHeaderCompact ? 'brand-logo brand-logo-compact' : 'brand-logo'}
           />
         </NavLink>

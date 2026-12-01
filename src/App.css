@@ -68,6 +68,12 @@
   width: 80px;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .brand-logo {
+    transition: none;
+  }
+}
+
 .header-inner {
   display: flex;
   justify-content: space-between;
