@@ -3,7 +3,6 @@ import { NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import BreadsmithLogo from './components/BreadsmithLogo'
 import ProductCard from './components/ProductCard'
 import bakesIntroImage from '../images/bakes/bake-01.webp'
-import breadsmithHeroImage from '../images/breadsmith-hero-02.webp'
 import founderPhoto from '../images/sam/sam-home.webp'
 import breadsmithLogo from '../images/breadsmith-logo.png'
 import './App.css'
@@ -166,11 +165,6 @@ function HomePage() {
     <>
       <section className="hero-block">
         <div className="hero-media">
-          <img
-            src={breadsmithHeroImage}
-            alt=""
-            className="hero-image"
-          />
           <div className="media-overlay">
             <h1>{siteData.hero.title}</h1>
             <div className="hero-actions">
