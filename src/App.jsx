@@ -469,25 +469,77 @@ function WhereToFindPage() {
   )
 }
 
+function normalizeInstagramFeed(feed) {
+  const savedFeed = siteData.instagram
+  if (feed?.username !== savedFeed.username || !Array.isArray(feed.posts)) return null
+
+  const posts = feed.posts.flatMap((post) => {
+    const imageUrl = post?.sizes?.medium?.mediaUrl ?? post?.sizes?.small?.mediaUrl
+    if (!post?.id || !post.permalink || !imageUrl || !Number.isFinite(Date.parse(post.timestamp))) {
+      return []
+    }
+
+    return [{
+      id: post.id,
+      permalink: post.permalink,
+      timestamp: post.timestamp,
+      imageUrl,
+      caption: post.altText || post.caption || 'Instagram post',
+    }]
+  })
+
+  if (posts.length === 0) return null
+
+  return {
+    username: feed.username,
+    biography: typeof feed.biography === 'string' ? feed.biography : savedFeed.biography,
+    profilePictureUrl: feed.profilePictureUrl || savedFeed.profilePictureUrl,
+    followersCount: Number.isFinite(feed.followersCount) ? feed.followersCount : savedFeed.followersCount,
+    followsCount: Number.isFinite(feed.followsCount) ? feed.followsCount : savedFeed.followsCount,
+    posts,
+  }
+}
+
 function InstagramPreview() {
-  const instagramProfileUrl = `https://www.instagram.com/${siteData.instagram.username}/`
+  const [instagram, setInstagram] = useState(siteData.instagram)
+
+  useEffect(() => {
+    const request = new AbortController()
+
+    async function refreshFeed() {
+      try {
+        const response = await fetch(siteData.instagram.feedUrl, { signal: request.signal })
+        if (!response.ok) return
+
+        const feed = normalizeInstagramFeed(await response.json())
+        if (feed && !request.signal.aborted) setInstagram(feed)
+      } catch {
+        // Keep the saved preview available when Behold cannot be reached.
+      }
+    }
+
+    refreshFeed()
+    return () => request.abort()
+  }, [])
+
+  const instagramProfileUrl = `https://www.instagram.com/${instagram.username}/`
 
   return (
     <section className="instagram-panel">
       <div className="instagram-widget">
         <div className="instagram-profile">
           <img
-            src={siteData.instagram.profilePictureUrl}
-            alt={`Instagram profile for @${siteData.instagram.username}`}
+            src={instagram.profilePictureUrl}
+            alt={`Instagram profile for @${instagram.username}`}
             className="instagram-avatar"
           />
           <div className="instagram-profile-copy">
-            <p className="instagram-handle">@{siteData.instagram.username}</p>
+            <p className="instagram-handle">@{instagram.username}</p>
             <div className="instagram-stats">
-              <span>{siteData.instagram.followersCount.toLocaleString()} followers</span>
-              <span>{siteData.instagram.followsCount.toLocaleString()} following</span>
+              <span>{instagram.followersCount.toLocaleString()} followers</span>
+              <span>{instagram.followsCount.toLocaleString()} following</span>
             </div>
-            <p className="instagram-bio">{siteData.instagram.biography}</p>
+            <p className="instagram-bio">{instagram.biography}</p>
           </div>
           <a
             className="instagram-profile-link"
@@ -500,7 +552,7 @@ function InstagramPreview() {
         </div>
 
         <div className="instagram-grid">
-          {siteData.instagram.posts.slice(0, 6).map((post) => (
+          {instagram.posts.slice(0, 6).map((post) => (
             <article key={post.id} className="instagram-post">
               <a
                 className="instagram-thumb-link"
@@ -512,6 +564,7 @@ function InstagramPreview() {
                   src={post.imageUrl}
                   alt={formatInstagramCaption(post.caption)}
                   className="instagram-thumb"
+                  loading="lazy"
                 />
               </a>
               <p className="instagram-date">{formatInstagramDate(post.timestamp)}</p>
